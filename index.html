@@ -354,5 +354,10 @@ footer b{color:var(--wine-deep)}
   });
 })();
 </script>
+<script>
+(function(){var b=document.querySelector('.wa-float');if(!b||!('IntersectionObserver' in window))return;
+var seen=new Set();var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});b.style.display=seen.size?'none':''});
+['#submit','#pay-steps','footer'].forEach(function(s){var el=document.querySelector(s);if(el)io.observe(el)});})();
+</script>
 </body>
 </html>
