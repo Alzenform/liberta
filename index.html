@@ -264,6 +264,14 @@ footer b{color:var(--wine-deep)}
   var WA = "244959248980"; // WhatsApp da ALZENFORM (confirmado)
   var API = "https://script.google.com/macros/s/AKfycby_SPN8Kf0Yhu_0JMew1DizrFoug4uRszUgTU9JM2LreWng9SEsjp4eJ5LUyaVVvzrZHQ/exec"; // URL da app da folha Google (Apps Script). Vazio = sem contagem de vagas.
   var esgotado = false;
+  var ENCERRADO = true; // 19/12/2026: o evento já aconteceu — inscrições fechadas
+  if(ENCERRADO){
+    var sec = document.getElementById("inscricao");
+    sec.innerHTML = '<h2>Inscrições encerradas</h2><p>O LIBERTA 2026 já aconteceu, a 19 de dezembro, na Maison BH. Obrigado a todas as que viveram este dia connosco, às oradoras e aos parceiros.</p><p>Queres saber da próxima edição? Segue a <a href="https://www.instagram.com/alzenform_/" target="_blank" rel="noopener">@alzenform_</a> no Instagram ou fala connosco pelo WhatsApp.</p><div class="actions"><a class="btn solid" href="https://wa.me/244959248980?text=Ol%C3%A1%2C%20quero%20saber%20da%20pr%C3%B3xima%20edi%C3%A7%C3%A3o%20do%20LIBERTA" target="_blank" rel="noopener">Quero saber da próxima edição</a></div>';
+    var cta = document.querySelector(".hero .btn");
+    if(cta){ cta.textContent = "O LIBERTA 2026 já aconteceu"; cta.setAttribute("href", "#inscricao"); }
+    return;
+  }
   var AJUSTE = 30; // diferença entre vagas reais e vagas mostradas (05/12: mostrar 9, igual ao post "Alerta, mulheres"; 11 confirmados)
 
   function mostraVagas(restam, lotacao){
